@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Little Garden of Us</title>
+<!-- Handwritten font (Caveat) + clean readable font (Quicksand). Falls back gracefully offline. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="petals" aria-hidden="true"></div>
+<button id="musicBtn" class="round" aria-pressed="false" aria-label="Turn music on or off">♪</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- 1. WELCOME -->
+<section id="welcome" class="screen active">
+  <h1>The Little Garden of Us</h1>
+  <p class="sub">Five flowers, five stories, one friendship.</p>
+  <button class="btn" id="enterBtn">Enter Our Little Garden</button>
+  <div id="miniGarden" class="mini-garden" aria-hidden="true"></div>
+  <div class="hill"></div>
+</section>
+
+<!-- 2. GARDEN -->
+<section id="garden" class="screen">
+  <h2>Pick a flower ✿</h2>
+  <p class="hint">Tap a flower to open its letter. Watch for butterflies and little sparkles…</p>
+  <div id="flowers" class="flowers"></div>
+  <nav class="dock">
+    <button class="btn soft" data-go="scrapbook">Our Scrapbook</button>
+    <button class="btn soft" id="reminderBtn">Little Reminder</button>
+    <button class="btn" data-go="final">The Final Note</button>
+  </nav>
+  <div class="hill"></div>
+</section>
+
+<!-- 3. LETTER MODAL (envelope, then letter) -->
+<div id="modal" class="modal" hidden>
+  <div id="envWrap" class="stage">
+    <button id="envelope" class="envelope" aria-label="Open the envelope">
+      <span class="env-back"></span><span class="env-paper"></span><span class="env-front"></span>
+      <span class="env-flap"></span><span class="seal">♥</span>
+    </button>
+    <p class="cap">Tap the envelope to open it</p>
+    <button class="btn soft js-close">Back to the garden</button>
+  </div>
+
+  <article id="letter" class="letter" hidden>
+    <h3 id="lName"></h3>
+    <p id="l-msg"></p>
+    <p id="l-comp"></p>
+    <p id="l-thanks"></p>
+    <p id="sign" class="sign"></p>
+    <div id="gift" class="gift"></div>
+    <div class="actions">
+      <button class="btn soft" id="editBtn">Edit this letter ✎</button>
+      <button class="btn js-close">Back to the garden</button>
+    </div>
+  </article>
+</div>
+
+<!-- 5. SCRAPBOOK -->
+<section id="scrapbook" class="screen paper">
+  <h2>Our Scrapbook</h2>
+  <p class="hint">Tap a photo frame to add your own picture (photos stay until you refresh; see script.js to keep them forever).</p>
+  <div id="polaroids" class="polaroids"></div>
+  <h3>Favorite moments</h3>
+  <div id="moments" class="notes"></div>
+  <h3>Inside jokes</h3>
+  <div id="jokes" class="notes"></div>
+  <button class="btn" data-go="garden">Back to the garden</button>
+</section>
+
+<!-- 6. FINAL SCREEN -->
+<section id="final" class="screen">
+  <div class="final">
+    <h2 style="--i:0">To my five favorite flowers,</h2>
+    <p style="--i:1">Thank you for making my world a little brighter. Just like flowers, each of you blooms differently, and that's what makes our little garden beautiful.</p>
+    <p style="--i:2">No matter where life takes us, I hope you always remember that you have a special place in my heart.</p>
+    <p class="sign" style="--i:3">With love, always. ♡</p>
+    <div class="actions" style="--i:4">
+      <button class="btn soft" data-go="garden">Back to the garden</button>
+      <button class="btn" data-go="welcome">Start over</button>
+    </div>
+  </div>
+  <div class="hill"></div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
